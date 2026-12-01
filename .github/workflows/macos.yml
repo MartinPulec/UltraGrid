@@ -9,10 +9,14 @@ on:
   push:
     branches:
       - macos-build
+      - macos-build-arm64
+      - macos-build-x86_64
 
 jobs:
   macOS:
     name: run macOS (${{ matrix.arch }})
+    # push to macos-build-<arch> runs just that arch, other events run both
+    if: github.event_name != 'push' || github.ref_name == 'macos-build' || endsWith(github.ref_name, '-' + matrix.arch)
     strategy:
       fail-fast: false
       matrix:
