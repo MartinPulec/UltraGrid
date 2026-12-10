@@ -9,6 +9,8 @@ on:
   push:
     branches:
       - macos-build
+      - macos-arm64
+      - macos-x86_64
 
 jobs:
   macOS:
@@ -16,13 +18,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: macos-15
-            arch: arm64
-            runner_var: MACOS_ARM64_RUNNER # custom runner - repo var name
-          - os: macos-15-intel
-            arch: x86_64
-            runner_var: MACOS_X86_64_RUNNER # custom runner - repo var name
+       arch: [arm64, x86_64]
+       include:
+         - arch: arm64
+           os: macos-15
+           runner_var: MACOS_ARM64_RUNNER # custom runner - repo var name
+         - arch: x86_64
+           os: macos-15-intel
+           runner_var: MACOS_X86_64_RUNNER # custom runner - repo var name
+       exclude:
+         - arch: ${{ github.ref_name == 'macos-build-arm64' && 'x86_64' || '' }}
+         - arch: ${{ github.ref_name == 'macos-build-x86_64' && 'arm64' || '' }}
     runs-on: ${{ vars[matrix.runner_var] || matrix.os }}
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
