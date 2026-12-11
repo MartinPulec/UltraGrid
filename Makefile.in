@@ -663,7 +663,7 @@ osx-gui-dmg:
 	if [ $(MACOS_LEGACY) = yes ]; then \
 		LEGACY_README="-srcdir $(srcdir)/data/template/macOS-legacy/README.html"; \
 	fi; \
-	hdiutil create -fs HFS+ -volname ULTRAGRID -srcdir $(GUI_BUNDLE) \
+	hdiutil create -fs FAT32 -volname ULTRAGRID -srcdir $(GUI_BUNDLE) \
 		$$LEGACY_README -format UDZO -imagekey zlib-level=9 -o UltraGrid.dmg
 
 @TARGETS@
