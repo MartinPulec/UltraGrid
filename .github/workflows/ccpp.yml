@@ -147,7 +147,7 @@ jobs:
         include:
         - os: macos-15
           runner_var: MACOS_ARM64_RUNNER # custom runner - repo var name
-        - os: macos-15-intel
+        - os: macos-26-intel
           runner_var: MACOS_X86_64_RUNNER # custom runner - repo var name
       fail-fast: false
     runs-on: ${{ vars[matrix.runner_var] || matrix.os }}
