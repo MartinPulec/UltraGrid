@@ -1,5 +1,13 @@
 #### 1.10.8
 
+* audio testcard volume fix
+* CI build fixes (ximea)
+* fix SIGPIPE emitted on control_socket connect and immediate disconnect
+(eg a port scan)
+* fix IV hard coded len setting (doesn't work with newer OpenSSL versions)
+
+#### 1.10.8
+
 * Windows CI build fix
 * fix GUI default random control port
 * fix PipeWire crash when server not running
