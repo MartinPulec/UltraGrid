@@ -38,11 +38,13 @@
 #define __STDC_CONSTANT_MACROS
 
 #include <array>
+#include <algorithm>
 #include <cassert>
 #include <cinttypes>
 #include <cmath>
 #include <cstdint>
 #include <cstring>                        // for strcmp, strlen, strstr, strchr
+#include <functional>
 #include <list>
 #include <map>
 #include <regex>
