@@ -31,6 +31,9 @@ echo "PKG_CONFIG_PATH=/usr/local/lib/pkgconfig" >> "$GITHUB_ENV"
 echo "/usr/local/opt/qt/bin" >> "$GITHUB_PATH"
 echo "DYLIBBUNDLER_FLAGS=$DYLIBBUNDLER_FLAGS" >> "$GITHUB_ENV"
 
+# for Syphon build
+xcrun -f metal >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+
 set -- \
         asciidoctor \
         autoconf \
