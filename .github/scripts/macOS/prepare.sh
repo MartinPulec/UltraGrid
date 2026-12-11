@@ -31,6 +31,16 @@ echo "PKG_CONFIG_PATH=/usr/local/lib/pkgconfig" >> "$GITHUB_ENV"
 echo "/usr/local/opt/qt/bin" >> "$GITHUB_PATH"
 echo "DYLIBBUNDLER_FLAGS=$DYLIBBUNDLER_FLAGS" >> "$GITHUB_ENV"
 
+if [ "$(uname -m)" != arm64 ]; then
+        core=/usr/local/Homebrew/Library/Taps/homebrew/homebrew-core
+        rm -rf "$core"; mkdir -p "$core"
+        git -C "$core" init -q
+        git -C "$core" remote add origin https://github.com/Homebrew/homebrew- core
+        git -C "$core" fetch --depth 1 origin a266bdb1c14eb67d7d91ec78d3d458467faf377a
+        git -C "$core" checkout -q FETCH_HEAD
+        export HOMEBREW_NO_INSTALL_FROM_API=1 HOMEBREW_NO_AUTO_UPDATE=1
+fi
+
 set -- \
         asciidoctor \
         autoconf \
