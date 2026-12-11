@@ -31,6 +31,13 @@ echo "PKG_CONFIG_PATH=/usr/local/lib/pkgconfig" >> "$GITHUB_ENV"
 echo "/usr/local/opt/qt/bin" >> "$GITHUB_PATH"
 echo "DYLIBBUNDLER_FLAGS=$DYLIBBUNDLER_FLAGS" >> "$GITHUB_ENV"
 
+
+brew update
+core="$(brew --repository homebrew/core)"
+git clone --depth 1 --shallow-since=2026-08-20 https://github.com/Homebrew/homebrew-core "$core" 2>/dev/null || true
+git -C "$core" checkout "$(git -C "$core" rev-list -1 --before=2026-08-28 HEAD)"
+export HOMEBREW_NO_INSTALL_FROM_API=1 HOMEBREW_NO_AUTO_UPDATE=1
+
 set -- \
         asciidoctor \
         autoconf \
